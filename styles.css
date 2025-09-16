@@ -1,0 +1,417 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #000;
+    color: #fff;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+}
+
+.logo {
+    font-size: 2.5rem;
+    font-weight: 300;
+    letter-spacing: 8px;
+    margin-bottom: 3rem;
+    background: linear-gradient(45deg, #fff, #888);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.main-text {
+    font-size: 1.8rem;
+    font-weight: 300;
+    text-align: center;
+    max-width: 600px;
+    line-height: 1.4;
+    margin-bottom: 4rem;
+    opacity: 0.9;
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    width: 100%;
+    max-width: 500px;
+    align-items: center;
+}
+
+.upload-area {
+    border: 2px dashed #333;
+    border-radius: 12px;
+    padding: 3rem 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.upload-area:hover {
+    border-color: #555;
+    background: rgba(255,255,255,0.02);
+}
+
+.upload-area.dragover {
+    border-color: #888;
+    background: rgba(255,255,255,0.05);
+}
+
+.upload-text {
+    font-size: 1.1rem;
+    font-weight: 400;
+    opacity: 0.7;
+}
+
+.file-input {
+    display: none;
+}
+
+.text-input {
+    background: transparent;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 1rem 1.5rem;
+    color: #fff;
+    font-size: 1.1rem;
+    width: 100%;
+    font-family: inherit;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.text-input:focus {
+    outline: none;
+    border-color: #666;
+    background: rgba(255,255,255,0.02);
+}
+
+.text-input::placeholder {
+    color: #555;
+}
+
+.generate-btn {
+    background: #fff;
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    padding: 1rem 3rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+.generate-btn:enabled {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.generate-btn:enabled:hover {
+    background: #eee;
+    transform: translateY(-2px);
+}
+
+.visualizer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.beat-controls {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.play-pause-btn {
+    background: transparent;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    color: #fff;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.play-pause-btn:hover {
+    background: rgba(255,255,255,0.1);
+    transform: scale(1.05);
+}
+
+.beat-info {
+    text-align: center;
+    opacity: 0.7;
+    margin-bottom: 2rem;
+}
+
+.share-btn {
+    background: transparent;
+    color: #fff;
+    border: 1px solid #666;
+    border-radius: 6px;
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    flex: 1;
+}
+
+.share-btn:hover {
+    border-color: #fff;
+    background: rgba(255,255,255,0.05);
+}
+
+.advanced-controls {
+    width: 100%;
+    padding: 2rem;
+    border: 1px solid #333;
+    border-radius: 12px;
+    margin: 1rem 0;
+    background: rgba(255,255,255,0.02);
+}
+
+.control-group {
+    margin-bottom: 1.5rem;
+}
+
+.control-group label {
+    display: block;
+    font-size: 0.9rem;
+    color: #aaa;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.control-select {
+    width: 100%;
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 6px;
+    padding: 0.8rem;
+    color: #fff;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.control-select:focus {
+    outline: none;
+    border-color: #666;
+}
+
+.tempo-control {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.tempo-slider {
+    flex: 1;
+    height: 4px;
+    background: #333;
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+}
+
+.tempo-slider::-webkit-slider-thumb {
+    width: 16px;
+    height: 16px;
+    background: #fff;
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+}
+
+.tempo-slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    background: #fff;
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+}
+
+.tempo-value {
+    min-width: 40px;
+    font-weight: 500;
+    color: #fff;
+}
+
+.tempo-detect-btn {
+    background: transparent;
+    color: #aaa;
+    border: 1px solid #444;
+    border-radius: 4px;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.tempo-detect-btn:hover {
+    color: #fff;
+    border-color: #666;
+}
+
+.instruments-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.8rem;
+}
+
+.instrument-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: #ccc;
+    transition: color 0.3s ease;
+}
+
+.instrument-checkbox:hover {
+    color: #fff;
+}
+
+.instrument-checkbox input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #fff;
+}
+
+.advanced-toggle-btn {
+    background: transparent;
+    color: #666;
+    border: 1px solid #333;
+    border-radius: 6px;
+    padding: 0.6rem 1.5rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    margin-bottom: 1rem;
+}
+
+.advanced-toggle-btn:hover {
+    color: #fff;
+    border-color: #555;
+}
+
+.beat-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.download-btn {
+    background: #333;
+    color: #fff;
+    border: 1px solid #555;
+    border-radius: 6px;
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    flex: 1;
+}
+
+.download-btn:hover {
+    background: #444;
+    border-color: #777;
+    transform: translateY(-1px);
+}
+
+.loading {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 2px solid #333;
+    border-top: 2px solid #fff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #fff;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+@media (max-width: 768px) {
+    .logo {
+        font-size: 2rem;
+        letter-spacing: 4px;
+    }
+    
+    .main-text {
+        font-size: 1.4rem;
+    }
+    
+    .controls {
+        max-width: 100%;
+    }
+    
+    .instruments-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .tempo-control {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .beat-actions {
+        flex-direction: column;
+    }
+}

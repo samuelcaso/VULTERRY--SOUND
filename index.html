@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VULTERRY SOUND</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="logo">VULTERRY SOUND</div>
+        <div class="main-text">
+            Sube tu sonido. Escribe tu visión. Crea un beat del futuro.
+        </div>
+        
+        <div class="controls">
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-text">
+                    Arrastra tu archivo MP3 aquí<br>
+                    <small style="opacity: 0.5;">o haz clic para seleccionar</small>
+                </div>
+                <input type="file" class="file-input" id="fileInput" accept=".mp3,.wav,.m4a">
+            </div>
+            
+            <input type="text" class="text-input" id="promptInput" placeholder="Describe tu visión: oscuro, etéreo, limbo...">
+            
+            <!-- Advanced Controls -->
+            <div class="advanced-controls" id="advancedControls" style="display: none;">
+                <div class="control-group">
+                    <label>Género</label>
+                    <select class="control-select" id="genreSelect">
+                        <option value="auto">Auto (basado en prompt)</option>
+                        <option value="trap">Trap</option>
+                        <option value="house">House</option>
+                        <option value="techno">Techno</option>
+                        <option value="ambient">Ambient</option>
+                        <option value="drill">Drill</option>
+                        <option value="lofi">Lo-Fi</option>
+                        <option value="dubstep">Dubstep</option>
+                    </select>
+                </div>
+                
+                <div class="control-group">
+                    <label>Tempo (BPM)</label>
+                    <div class="tempo-control">
+                        <input type="range" class="tempo-slider" id="tempoSlider" min="60" max="200" value="120">
+                        <span class="tempo-value" id="tempoValue">120</span>
+                        <button class="tempo-detect-btn" id="tempoDetectBtn">Auto-detectar</button>
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <label>Instrumentos</label>
+                    <div class="instruments-grid">
+                        <label class="instrument-checkbox">
+                            <input type="checkbox" checked> <span>Kick</span>
+                        </label>
+                        <label class="instrument-checkbox">
+                            <input type="checkbox" checked> <span>Snare</span>
+                        </label>
+                        <label class="instrument-checkbox">
+                            <input type="checkbox" checked> <span>Hi-Hat</span>
+                        </label>
+                        <label class="instrument-checkbox">
+                            <input type="checkbox"> <span>808</span>
+                        </label>
+                        <label class="instrument-checkbox">
+                            <input type="checkbox"> <span>Pad</span>
+                        </label>
+                        <label class="instrument-checkbox">
+                            <input type="checkbox"> <span>Lead</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="advanced-toggle-btn" id="advancedToggleBtn">Opciones Avanzadas</button>
+            
+            <button class="generate-btn" id="generateBtn">Generate Beat</button>
+        </div>
+        
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <div>Analizando audio y generando beat...</div>
+        </div>
+        
+        <div class="beat-controls" id="beatControls">
+            <div class="beat-info">
+                <div id="beatDetails"></div>
+            </div>
+            <button class="play-pause-btn" id="playPauseBtn">▶</button>
+            <div class="beat-actions">
+                <button class="share-btn" id="shareBtn">Share Beat</button>
+                <button class="download-btn" id="downloadBtn">Descargar WAV</button>
+            </div>
+        </div>
+    </div>
+    
+    <canvas class="visualizer" id="visualizer"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>
